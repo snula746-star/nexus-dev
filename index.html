@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>NEXUS — AI Business Platform</title>
+<style>
+:root{--bg:#080d18;--panel:#101827;--panel2:#131f31;--line:#223149;--text:#eef4ff;--muted:#91a1b8;--blue:#438cff;--cyan:#37d5e8;--green:#42d392;--red:#ff6b7b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#16315a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--line);padding:24px 16px;background:#0a1120dd;display:flex;flex-direction:column;gap:26px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#4a9cff,#5b5be8);display:grid;place-items:center;font-weight:900;box-shadow:0 8px 30px #347cff55}.brand b{letter-spacing:2px;font-size:18px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.nav-label{color:#71839e;font-size:10px;letter-spacing:1.6px;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aab8cb;text-align:left;padding:11px 13px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#1a2a43;color:white}.nav button.active{box-shadow:inset 3px 0 var(--blue)}.ico{width:18px;text-align:center;color:#8fbaff}.side-bottom{margin-top:auto;border:1px solid var(--line);background:#101a2b;border-radius:14px;padding:14px}.side-bottom p{color:var(--muted);font-size:12px;margin:6px 0 12px}
+main{padding:28px 34px 50px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:14px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:27px;margin:4px 0 0}.top-right{display:flex;gap:10px;align-items:center}.avatar{width:38px;height:38px;border-radius:50%;background:#203a60;display:grid;place-items:center;border:1px solid #41648f;font-weight:700}
+.btn{border:1px solid var(--line);background:#17243a;color:var(--text);padding:10px 14px;border-radius:10px}.btn.primary{background:linear-gradient(120deg,#347ff0,#5d69ee);border:0;box-shadow:0 7px 22px #347ff044}.btn:hover{filter:brightness(1.13)}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(145deg,#121e30,#0f1827);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0002}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-value{font-size:27px;font-weight:750;margin:10px 0 3px;letter-spacing:-.7px}.trend{color:var(--green);font-size:11px}.stat-icon{width:34px;height:34px;border-radius:10px;background:#1a3152;display:grid;place-items:center;color:#80b5ff}
+.cols{grid-template-columns:1.4fr 1fr}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.section-head h2{font-size:16px;margin:0}.muted{color:var(--muted)}.chart{height:190px;display:flex;align-items:end;gap:12px;padding:20px 4px 24px;border-bottom:1px solid var(--line);position:relative}.bar{flex:1;min-width:12px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#4ba4ff,#365fe0);position:relative;opacity:.9}.bar span{position:absolute;bottom:-23px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}.activity{display:grid;gap:13px}.activity-item{display:flex;gap:11px;align-items:flex-start}.dot{width:9px;height:9px;background:var(--cyan);border-radius:50%;margin-top:6px;box-shadow:0 0 12px #37d5e888}.activity-item b{font-size:13px}.activity-item small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.page{display:none}.page.active{display:block}.welcome{padding:24px;margin-bottom:18px;background:linear-gradient(110deg,#142c4c,#17203b 60%,#1d2142);border:1px solid #2b4770;border-radius:18px;position:relative;overflow:hidden}.welcome:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #579aff33;border-radius:50%;right:5%;top:-85px;box-shadow:0 0 0 25px #579aff0a,0 0 0 55px #579aff08}.welcome h2{font-size:22px;margin:6px 0}.welcome p{color:#b4c6df;max-width:560px;margin:0 0 15px}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #36577f;background:#1a3557;color:#9ec8ff;border-radius:99px;padding:5px 9px;font-size:10px}
+.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:var(--muted);font-weight:500}.tag{padding:4px 8px;border-radius:99px;background:#1a3b34;color:#75e0b0;font-size:10px}.tag.pending{background:#3a321d;color:#eacb72}
+.formrow{display:flex;gap:9px;margin-top:12px}.field{width:100%;background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}.field:focus{border-color:#4b91ff}.stack{display:grid;gap:10px}.lead{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.lead:last-child{border:0}.lead b{font-size:13px}.lead small{display:block;color:var(--muted);font-size:11px}.chat{height:330px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:12px;background:#0b1422;border:1px solid var(--line);border-radius:12px}.bubble{max-width:85%;padding:11px 13px;border-radius:13px;background:#19273b;color:#dbe8fa;font-size:13px}.bubble.me{align-self:flex-end;background:#244c83}.notice{font-size:11px;color:#91a1b8;margin-top:10px}.empty{padding:25px;text-align:center;color:var(--muted)}footer{margin-top:25px;color:#61738e;font-size:10px;text-align:center}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{padding:12px;position:sticky;top:0;z-index:5;border-right:0;border-bottom:1px solid var(--line);gap:10px}.brand{padding:2px 7px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.nav button .ico{display:none}main{padding:20px 15px 40px}.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.top h1{font-size:22px}}
+@media(max-width:430px){.top{align-items:flex-start}.top-right .btn{font-size:11px;padding:8px}.stats{gap:9px}.card{padding:14px}.stat-value{font-size:23px}.welcome{padding:18px}.welcome h2{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="logo">N</div><div><b>NEXUS</b><small>AI BUSINESS PLATFORM</small></div></div>
+  <div><div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div><nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">◫</span>Обзор</button>
+    <button data-page="assistant"><span class="ico">✧</span>AI-помощник</button>
+    <button data-page="clients"><span class="ico">♙</span>Клиенты</button>
+    <button data-page="tasks"><span class="ico">✓</span>Задачи</button>
+    <button data-page="analytics"><span class="ico">▥</span>Аналитика</button>
+  </nav></div>
+  <div class="side-bottom"><span class="pill">● DEMO-РЕЖИМ</span><p>Это первая локальная версия NEXUS. Данные сохраняются в браузере этого устройства.</p><button class="btn" style="width:100%" onclick="resetDemo()">Сбросить демо-данные</button></div>
+</aside>
+<main>
+  <div class="top"><div><div class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</div><h1 id="pageTitle">Добро пожаловать в NEXUS</h1></div><div class="top-right"><button class="btn" onclick="showPage('assistant')">✧ Спросить AI</button><div class="avatar">N</div></div></div>
+
+  <section class="page active" id="overview">
+    <div class="welcome"><span class="pill">✦ NEXUS 1.0 · ПЕРВАЯ ВЕРСИЯ</span><h2>Превращай идеи в результат.</h2><p>Управляй заявками, задачами и клиентами в одном месте. Начни с малого — построй систему, которая помогает бизнесу расти.</p><button class="btn primary" onclick="showPage('clients')">Добавить первого клиента →</button></div>
+    <div class="grid stats">
+      <div class="card"><div class="stat-top"><span>Клиенты</span><span class="stat-icon">♙</span></div><div class="stat-value" id="statClients">2</div><div class="trend">В демо-базе</div></div>
+      <div class="card"><div class="stat-top"><span>Активные задачи</span><span class="stat-icon">✓</span></div><div class="stat-value" id="statTasks">3</div><div class="trend">Можно управлять здесь</div></div>
+      <div class="card"><div class="stat-top"><span>Заявки</span><span class="stat-icon">↗</span></div><div class="stat-value" id="statLeads">2</div><div class="trend">Тестовые обращения</div></div>
+      <div class="card"><div class="stat-top"><span>Выручка</span><span class="stat-icon">₽</span></div><div class="stat-value">0 ₽</div><div class="muted" style="font-size:11px">Реальные платежи не подключены</div></div>
+    </div>
+    <div class="grid cols">
+      <div class="card"><div class="section-head"><h2>Активность платформы</h2><span class="muted" style="font-size:11px">Демо-данные</span></div><div class="chart"><div class="bar" style="height:25%"><span>Пн</span></div><div class="bar" style="height:42%"><span>Вт</span></div><div class="bar" style="height:34%"><span>Ср</span></div><div class="bar" style="height:61%"><span>Чт</span></div><div class="bar" style="height:48%"><span>Пт</span></div><div class="bar" style="height:78%"><span>Сб</span></div><div class="bar" style="height:90%"><span>Вс</span></div></div></div>
+      <div class="card"><div class="section-head"><h2>Последние события</h2><span class="pill">LIVE DEMO</span></div><div class="activity" id="activity"><div class="activity-item"><span class="dot"></span><div><b>Создан рабочий кабинет</b><small>Только что · NEXUS 1.0</small></div></div><div class="activity-item"><span class="dot"></span><div><b>Добавлены примеры клиентов</b><small>Демо-данные</small></div></div><div class="activity-item"><span class="dot"></span><div><b>AI-помощник готов к тесту</b><small>Работает в демонстрационном режиме</small></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="assistant">
+    <div class="grid cols">
+      <div class="card"><div class="section-head"><h2>✧ NEXUS AI Assistant</h2><span class="pill">DEMO AI</span></div><div class="chat" id="chat"><div class="bubble">Привет! Я демонстрационный помощник NEXUS. Могу помочь сформулировать предложение клиенту, составить план продаж или разобрать бизнес-задачу.</div></div><div class="formrow"><input class="field" id="chatInput" placeholder="Например: как найти первых клиентов?" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn primary" onclick="sendChat()">Отправить</button></div><div class="notice">Важно: сейчас это демонстрационный сценарный помощник, не подключённая языковая модель. Для настоящего AI потребуется сервер и API-ключ.</div></div>
+      <div class="card"><h2 style="font-size:16px;margin-top:0">Быстрые запросы</h2><div class="stack"><button class="btn" onclick="quickAsk('Составь план поиска первых клиентов для автосервиса')">План поиска клиентов</button><button class="btn" onclick="quickAsk('Напиши предложение для владельца автосервиса')">Предложение клиенту</button><button class="btn" onclick="quickAsk('Как проверить спрос на мой продукт?')">Проверить спрос</button><button class="btn" onclick="quickAsk('Составь план работы на неделю')">План на неделю</button></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="clients">
+    <div class="grid cols">
+      <div class="card"><div class="section-head"><h2>Клиентская база</h2><span class="pill" id="clientCount">2 клиента</span></div><div id="clientList"></div></div>
+      <div class="card"><h2 style="font-size:16px;margin-top:0">Добавить клиента</h2><div class="stack"><input class="field" id="clientName" placeholder="Название компании"><input class="field" id="clientContact" placeholder="Контакт / телефон / Telegram"><select class="field" id="clientType"><option>Автосервис</option><option>Салон красоты</option><option>Магазин</option><option>Другое</option></select><button class="btn primary" onclick="addClient()">+ Сохранить клиента</button></div><div class="notice">Пока данные хранятся только в браузере устройства.</div></div>
+    </div>
+  </section>
+
+  <section class="page" id="tasks">
+    <div class="grid cols">
+      <div class="card"><div class="section-head"><h2>Мои задачи</h2><span class="pill">ПЛАН РАЗВИТИЯ</span></div><div id="taskList"></div></div>
+      <div class="card"><h2 style="font-size:16px;margin-top:0">Новая задача</h2><div class="stack"><input class="field" id="taskName" placeholder="Например: поговорить с автосервисом"><select class="field" id="taskPriority"><option>Обычный приоритет</option><option>Высокий приоритет</option></select><button class="btn primary" onclick="addTask()">+ Добавить задачу</button></div><div class="notice">Отмечай выполненные задачи — прогресс обновится автоматически.</div></div>
+    </div>
+  </section>
+
+  <section class="page" id="analytics">
+    <div class="grid stats">
+      <div class="card"><div class="stat-top">Всего клиентов</div><div class="stat-value" id="aClients">2</div></div>
+      <div class="card"><div class="stat-top">Всего задач</div><div class="stat-value" id="aTasks">3</div></div>
+      <div class="card"><div class="stat-top">Выполнено задач</div><div class="stat-value" id="aDone">0</div></div>
+      <div class="card"><div class="stat-top">Фактическая выручка</div><div class="stat-value">0 ₽</div></div>
+    </div>
+    <div class="card"><h2 style="font-size:16px">Что означают эти цифры?</h2><p class="muted">Показатели клиентов и задач рассчитываются по данным, которые ты добавляешь в NEXUS. График на главной странице — иллюстрация, а не реальные продажи. Финансы и платежи пока не подключены.</p></div>
+  </section>
+  <footer>NEXUS 1.0 · Локальный демонстрационный прототип · Не подключён к внешним сервисам</footer>
+</main>
+</div>
+<script>
+const defaults = {
+ clients:[{name:"Автосервис Пример",contact:"Демо-контакт",type:"Автосервис"},{name:"Студия Пример",contact:"Демо-контакт",type:"Салон красоты"}],
+ tasks:[{name:"Изучить проблемы автосервисов",priority:"Высокий приоритет",done:false},{name:"Поговорить с 3 потенциальными клиентами",priority:"Обычный приоритет",done:false},{name:"Набросать сценарий обработки заявки",priority:"Обычный приоритет",done:false}],
+ leads:2
+};
+let data;
+try{data=JSON.parse(localStorage.getItem("nexusData"))||structuredClone(defaults)}catch(e){data=JSON.parse(JSON.stringify(defaults))}
+function save(){localStorage.setItem("nexusData",JSON.stringify(data));render()}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));const titles={overview:"Добро пожаловать в NEXUS",assistant:"AI-помощник",clients:"Клиенты",tasks:"Задачи",analytics:"Аналитика"};document.getElementById("pageTitle").textContent=titles[id]||"NEXUS"}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function addClient(){let name=document.getElementById("clientName").value.trim(),contact=document.getElementById("clientContact").value.trim(),type=document.getElementById("clientType").value;if(!name){alert("Введи название компании");return}data.clients.push({name,contact:contact||"Не указан",type});document.getElementById("clientName").value="";document.getElementById("clientContact").value="";save()}
+function addTask(){let name=document.getElementById("taskName").value.trim(),priority=document.getElementById("taskPriority").value;if(!name){alert("Введи название задачи");return}data.tasks.push({name,priority,done:false});document.getElementById("taskName").value="";save()}
+function toggleTask(i){data.tasks[i].done=!data.tasks[i].done;save()}
+function removeClient(i){if(confirm("Удалить клиента?")){data.clients.splice(i,1);save()}}
+function render(){
+ document.getElementById("clientList").innerHTML=data.clients.length?data.clients.map((c,i)=>`<div class="lead"><div><b>${esc(c.name)}</b><small>${esc(c.type)} · ${esc(c.contact)}</small></div><button class="btn" onclick="removeClient(${i})">Удалить</button></div>`).join(""):'<div class="empty">Пока нет клиентов. Добавь первого.</div>';
+ document.getElementById("taskList").innerHTML=data.tasks.length?data.tasks.map((t,i)=>`<div class="lead"><div style="display:flex;gap:10px;align-items:center"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i})"><div><b style="${t.done?'text-decoration:line-through;color:#8291a7':''}">${esc(t.name)}</b><small>${esc(t.priority)}</small></div></div><span class="tag ${t.done?'':'pending'}">${t.done?'Готово':'В работе'}</span></div>`).join(""):'<div class="empty">Задач пока нет.</div>';
+ let n=data.clients.length,m=data.tasks.filter(t=>!t.done).length,d=data.tasks.filter(t=>t.done).length;
+ ["statClients","aClients"].forEach(id=>document.getElementById(id).textContent=n);
+ ["statTasks"].forEach(id=>document.getElementById(id).textContent=m);
+ document.getElementById("statLeads").textContent=data.leads;
+ document.getElementById("aTasks").textContent=data.tasks.length;document.getElementById("aDone").textContent=d;document.getElementById("clientCount").textContent=n+" клиентов";
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function quickAsk(s){document.getElementById("chatInput").value=s;sendChat()}
+function sendChat(){let input=document.getElementById("chatInput"),q=input.value.trim();if(!q)return;let chat=document.getElementById("chat");chat.insertAdjacentHTML("beforeend",`<div class="bubble me">${esc(q)}</div>`);input.value="";let l=q.toLowerCase(),answer;
+if(l.includes("клиент")||l.includes("продаж")||l.includes("автосервис"))answer="Начни с узкой ниши — например, независимых автосервисов. Найди 10 компаний, поговори с владельцами или администраторами и выясни: сколько заявок они теряют, как записывают клиентов и что отнимает больше всего времени. Не продавай технологию — предложи решить одну измеримую проблему. Цель первого этапа: 3 разговора и один тестовый пилот.";
+else if(l.includes("спрос"))answer="Проверка спроса: 1) опиши одну конкретную проблему; 2) поговори минимум с 10 потенциальными покупателями; 3) спроси, как они решают её сейчас и сколько это им стоит; 4) покажи простой макет; 5) попроси согласие на платный пилот. Похвала идее — не доказательство спроса, сильный сигнал — готовность платить.";
+else if(l.includes("предложен"))answer="Здравствуйте! Я изучаю, как автосервисы обрабатывают обращения и записывают клиентов. Помогаю проверить, можно ли сократить ручную переписку и не терять заявки с помощью простой системы. Можно задать вам 3 коротких вопроса о текущем процессе? Ничего покупать не нужно — сначала хочу понять, есть ли реальная проблема.";
+else if(l.includes("недел"))answer="План на неделю: День 1 — выбрать район и список из 10 автосервисов. День 2 — изучить их способы связи и записи. Дни 3–4 — связаться с владельцами и провести 3 интервью. День 5 — выписать повторяющиеся проблемы. День 6 — нарисовать прототип решения. День 7 — подвести итоги и решить, стоит ли продолжать нишу.";
+else answer="Давай разберём задачу по шагам. Сначала сформулируй, для кого мы решаем проблему, что именно сейчас неудобно или дорого, и как человек решает это сегодня. Затем проверим, готов ли он платить за улучшение. Помни: сейчас я работаю в демонстрационном режиме, поэтому не могу выполнять реальные AI-запросы или обращаться к интернету.";
+setTimeout(()=>{chat.insertAdjacentHTML("beforeend",`<div class="bubble">${esc(answer)}</div>`);chat.scrollTop=chat.scrollHeight},250);chat.scrollTop=chat.scrollHeight}
+function resetDemo(){if(confirm("Вернуть исходные демо-данные?")){data=JSON.parse(JSON.stringify(defaults));save()}}
+render();
+</script>
+</body></html>
